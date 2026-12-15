@@ -123,7 +123,10 @@ def _kshape(x, k, centroid_init='zero', max_iter=100, n_jobs=1):
         centroids = np.zeros((k, x.shape[1], x.shape[2]))
     elif centroid_init == 'random':
         indices = np.random.choice(x.shape[0], k)
-        centroids = x[indices].copy()
+        centroids = x[indices]
+        # Extracted shapes have fractional values even for integer or boolean input.
+        if centroids.dtype.kind in 'biu':
+            centroids = centroids.astype(float)
     distances = np.empty((m, k))
     
     for it in range(max_iter):
